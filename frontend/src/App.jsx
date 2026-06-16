@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard, ListTodo, Users, Settings, Bell,
   ChevronDown, Circle, Clock, CheckCircle2, AlertCircle,
-  CalendarDays, Tag, Search, ArrowUp, ArrowDown
+  CalendarDays, Tag, Search, ArrowUp, ArrowDown, Sun, Moon
 } from 'lucide-react';
 
 const INITIAL_TASKS = [
@@ -104,13 +104,13 @@ function Avatar({ name, color }) {
 
 function StatCard({ label, value, sub, icon: Icon, accent }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</span>
+        <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">{label}</span>
         <Icon size={15} className={accent} />
       </div>
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
-      {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
+      <p className="text-2xl font-semibold text-gray-900 dark:text-gray-100">{value}</p>
+      {sub && <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{sub}</p>}
     </div>
   );
 }
@@ -124,10 +124,10 @@ function Sidebar({ active, onNavigate }) {
   ];
 
   return (
-    <aside className="w-56 border-r border-gray-200 bg-gray-50 flex flex-col">
-      <div className="px-5 py-5 border-b border-gray-200">
-        <h1 className="text-sm font-bold text-gray-900 tracking-tight">Sprint Board</h1>
-        <p className="text-[11px] text-gray-400 mt-0.5">v1.2.0 — Q2 Sprint</p>
+    <aside className="w-56 border-r border-gray-700 bg-gray-900 flex flex-col">
+      <div className="px-5 py-5 border-b border-gray-700">
+        <h1 className="text-sm font-bold text-gray-100 tracking-tight">Sprint Board</h1>
+        <p className="text-[11px] text-gray-500 mt-0.5">v1.2.0 — Q2 Sprint</p>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">
         {NAV.map(({ key, label, icon: Icon }) => (
@@ -136,8 +136,8 @@ function Sidebar({ active, onNavigate }) {
             onClick={() => onNavigate(key)}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
               active === key
-                ? 'bg-gray-900 text-white'
-                : 'text-gray-600 hover:bg-gray-200'
+                ? 'bg-gray-100 text-gray-900'
+                : 'text-gray-400 hover:bg-gray-800'
             }`}
           >
             <Icon size={16} />
@@ -145,12 +145,12 @@ function Sidebar({ active, onNavigate }) {
           </button>
         ))}
       </nav>
-      <div className="px-5 py-4 border-t border-gray-200">
+      <div className="px-5 py-4 border-t border-gray-700">
         <div className="flex items-center gap-2">
           <Avatar name="Divy C" color="bg-gray-800" />
           <div>
-            <p className="text-xs font-medium text-gray-800">Divy C</p>
-            <p className="text-[10px] text-gray-400">Project Lead</p>
+            <p className="text-xs font-medium text-gray-200">Divy C</p>
+            <p className="text-[10px] text-gray-500">Project Lead</p>
           </div>
         </div>
       </div>
@@ -165,6 +165,20 @@ export default function App() {
   const [page, setPage] = useState('board');
   const [sortKey, setSortKey] = useState('date');
   const [sortDir, setSortDir] = useState('asc');
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dark) {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [dark]);
 
   const handleSort = (key) => {
     if (sortKey === key) {
@@ -184,22 +198,29 @@ export default function App() {
   const progressPct = Math.round((doneCount / tasks.length) * 100);
 
   return (
-    <div className="flex h-screen bg-white">
+    <div className="flex h-screen bg-white dark:bg-gray-950">
       <Sidebar active={page} onNavigate={setPage} />
 
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top bar */}
-        <header className="flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-white">
+        <header className="flex items-center justify-between px-6 py-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
           <div>
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
               {page === 'board' ? 'Board Overview' : page === 'tasks' ? 'All Tasks' : page === 'team' ? 'Team' : 'Settings'}
             </h2>
-            <p className="text-xs text-gray-400">June 2025 Sprint</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500">June 2025 Sprint</p>
           </div>
           <div className="flex items-center gap-3">
-            <button className="relative p-2 text-gray-400 hover:text-gray-600 transition-colors">
+            <button className="relative p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
               <Bell size={18} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+            <button
+              onClick={() => setDark(d => !d)}
+              aria-label="Toggle dark mode"
+              className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            >
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <div className="flex -space-x-2">
               {MEMBERS.map(m => <Avatar key={m.name} name={m.name} color={m.color} />)}
@@ -207,7 +228,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-6 py-6 bg-gray-50/50">
+        <main className="flex-1 overflow-y-auto px-6 py-6 bg-gray-50/50 dark:bg-gray-950">
           {/* Stats row */}
           <div className="grid grid-cols-4 gap-4 mb-6">
             <StatCard label="Total Tasks" value={tasks.length} sub={`${doneCount} completed`} icon={ListTodo} accent="text-gray-400" />
@@ -229,8 +250,8 @@ export default function App() {
                     aria-pressed={isActive}
                     className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
                       isActive
-                        ? 'bg-gray-900 text-white border-gray-900'
-                        : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100'
+                        ? 'bg-gray-900 text-white border-gray-900 dark:bg-gray-100 dark:text-gray-900 dark:border-gray-100'
+                        : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700'
                     }`}
                   >
                     {label}
@@ -250,18 +271,18 @@ export default function App() {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by title or assignee"
                   aria-label="Search tasks"
-                  className="w-64 text-sm pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-300"
+                  className="w-64 text-sm pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-900/10 dark:focus:ring-gray-100/10 focus:border-gray-300 dark:focus:border-gray-600"
                 />
               </div>
-              <span className="text-xs text-gray-400">{visibleTasks.length} tasks</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500">{visibleTasks.length} tasks</span>
             </div>
           </div>
 
           {/* Task table */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50/80">
+                <tr className="border-b border-gray-100 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/80">
                   {SORTABLE_COLUMNS.map(({ key, label, sortable }) => {
                     const isSortable = sortable !== false;
                     const isActive = isSortable && sortKey === key;
@@ -270,13 +291,13 @@ export default function App() {
                         key={key}
                         scope="col"
                         aria-sort={isActive ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                        className="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wide"
+                        className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wide"
                       >
                         {isSortable ? (
                           <button
                             type="button"
                             onClick={() => handleSort(key)}
-                            className="inline-flex items-center gap-1 uppercase tracking-wide hover:text-gray-900 transition-colors"
+                            className="inline-flex items-center gap-1 uppercase tracking-wide hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
                           >
                             {label}
                             {isActive && (
@@ -299,17 +320,17 @@ export default function App() {
                   const StatusIcon = statusCfg.icon;
                   const memberColor = MEMBERS.find(m => m.name === task.assignee)?.color || 'bg-gray-400';
                   return (
-                    <tr key={task.id} className="border-b border-gray-50 hover:bg-gray-50/80 transition-colors">
+                    <tr key={task.id} className="border-b border-gray-50 dark:border-gray-700 hover:bg-gray-50/80 dark:hover:bg-gray-700/50 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <StatusIcon size={14} className={statusCfg.color} />
-                          <span className="text-gray-900 font-medium">{task.title}</span>
+                          <span className="text-gray-900 dark:text-gray-100 font-medium">{task.title}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <Avatar name={task.assignee} color={memberColor} />
-                          <span className="text-gray-600">{task.assignee}</span>
+                          <span className="text-gray-600 dark:text-gray-300">{task.assignee}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -331,7 +352,7 @@ export default function App() {
                           ))}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-400 text-xs">
+                      <td className="px-4 py-3 text-gray-400 dark:text-gray-500 text-xs">
                         <div className="flex items-center gap-1">
                           <CalendarDays size={12} />
                           {task.date}
@@ -345,14 +366,14 @@ export default function App() {
           </div>
 
           {/* Progress bar */}
-          <div className="mt-6 bg-white border border-gray-200 rounded-xl p-4">
+          <div className="mt-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-gray-600">Sprint Progress</span>
-              <span className="text-xs text-gray-400">{progressPct}%</span>
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Sprint Progress</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500">{progressPct}%</span>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-2">
+            <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2">
               <div
-                className="bg-gray-900 h-2 rounded-full transition-all duration-500"
+                className="bg-gray-900 dark:bg-gray-100 h-2 rounded-full transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

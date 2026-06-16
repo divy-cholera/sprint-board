@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App, { filterTasks, countTasks, searchTasks, sortTasks } from './App';
@@ -204,5 +204,48 @@ describe('App sortable headers', () => {
 
     expect(screen.getByRole('columnheader', { name: /Assignee/ })).toHaveAttribute('aria-sort', 'ascending');
     expect(screen.getByRole('columnheader', { name: /Task/ })).toHaveAttribute('aria-sort', 'none');
+  });
+});
+
+describe('Dark mode toggle', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove('dark');
+  });
+
+  it('renders a toggle button in the header', () => {
+    render(<App />);
+    expect(screen.getByRole('button', { name: /toggle dark mode/i })).toBeInTheDocument();
+  });
+
+  it('defaults to light mode', () => {
+    render(<App />);
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+  });
+
+  it('switches to dark mode when the toggle is clicked', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /toggle dark mode/i }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('theme')).toBe('dark');
+  });
+
+  it('switches back to light mode on a second click', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const toggle = screen.getByRole('button', { name: /toggle dark mode/i });
+    await user.click(toggle);
+    await user.click(toggle);
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('theme')).toBe('light');
+  });
+
+  it('restores dark mode from localStorage on mount', () => {
+    localStorage.setItem('theme', 'dark');
+    render(<App />);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 });
