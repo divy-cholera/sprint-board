@@ -124,10 +124,10 @@ function Sidebar({ active, onNavigate }) {
   ];
 
   return (
-    <aside className="w-56 border-r border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex flex-col">
-      <div className="px-5 py-5 border-b border-gray-200 dark:border-gray-700">
-        <h1 className="text-sm font-bold text-gray-900 dark:text-gray-100 tracking-tight">Sprint Board</h1>
-        <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">v1.2.0 — Q2 Sprint</p>
+    <aside className="w-56 border-r border-gray-700 bg-gray-900 flex flex-col">
+      <div className="px-5 py-5 border-b border-gray-700">
+        <h1 className="text-sm font-bold text-gray-100 tracking-tight">Sprint Board</h1>
+        <p className="text-[11px] text-gray-500 mt-0.5">v1.2.0 — Q2 Sprint</p>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">
         {NAV.map(({ key, label, icon: Icon }) => (
@@ -136,8 +136,8 @@ function Sidebar({ active, onNavigate }) {
             onClick={() => onNavigate(key)}
             className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
               active === key
-                ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
-                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800'
+                ? 'bg-gray-100 text-gray-900'
+                : 'text-gray-400 hover:bg-gray-800'
             }`}
           >
             <Icon size={16} />
@@ -145,12 +145,12 @@ function Sidebar({ active, onNavigate }) {
           </button>
         ))}
       </nav>
-      <div className="px-5 py-4 border-t border-gray-200 dark:border-gray-700">
+      <div className="px-5 py-4 border-t border-gray-700">
         <div className="flex items-center gap-2">
           <Avatar name="Divy C" color="bg-gray-800" />
           <div>
-            <p className="text-xs font-medium text-gray-800 dark:text-gray-200">Divy C</p>
-            <p className="text-[10px] text-gray-400 dark:text-gray-500">Project Lead</p>
+            <p className="text-xs font-medium text-gray-200">Divy C</p>
+            <p className="text-[10px] text-gray-500">Project Lead</p>
           </div>
         </div>
       </div>
