@@ -19,9 +19,9 @@ const INITIAL_TASKS = [
 ];
 
 const MEMBERS = [
-  { name: 'Alice', color: 'bg-violet-500' },
-  { name: 'Bob', color: 'bg-sky-500' },
-  { name: 'Charlie', color: 'bg-amber-500' }
+  { name: 'Alice', color: 'bg-primary-800' },
+  { name: 'Bob', color: 'bg-primary-500' },
+  { name: 'Charlie', color: 'bg-accent-400' }
 ];
 
 const FILTERS = [
@@ -32,15 +32,15 @@ const FILTERS = [
 ];
 
 const STATUS_CONFIG = {
-  'todo': { icon: Circle, color: 'text-gray-400', bg: 'bg-gray-100 text-gray-600' },
-  'in-progress': { icon: Clock, color: 'text-blue-500', bg: 'bg-blue-50 text-blue-700' },
-  'done': { icon: CheckCircle2, color: 'text-green-500', bg: 'bg-green-50 text-green-700' }
+  'todo': { icon: Circle, color: 'text-sn-tertiary', bg: 'bg-neutral-100 text-neutral-700' },
+  'in-progress': { icon: Clock, color: 'text-info', bg: 'bg-[rgba(14,78,105,0.10)] text-info' },
+  'done': { icon: CheckCircle2, color: 'text-success', bg: 'bg-[rgba(0,131,79,0.10)] text-success' }
 };
 
 const PRIORITY_CONFIG = {
-  'high': 'bg-red-100 text-red-700',
-  'medium': 'bg-yellow-100 text-yellow-700',
-  'low': 'bg-gray-100 text-gray-500'
+  'high': 'bg-[#fff7f6] text-error',
+  'medium': 'bg-[#fffbc9] text-warning',
+  'low': 'bg-neutral-100 text-neutral-500'
 };
 
 const LABEL_COLORS = {
@@ -49,9 +49,9 @@ const LABEL_COLORS = {
   'infra': 'bg-orange-100 text-orange-700',
   'design': 'bg-pink-100 text-pink-700',
   'testing': 'bg-teal-100 text-teal-700',
-  'api': 'bg-indigo-100 text-indigo-700',
+  'api': 'bg-primary-100 text-primary-700',
   'devops': 'bg-amber-100 text-amber-700',
-  'security': 'bg-red-100 text-red-600'
+  'security': 'bg-[#fff7f6] text-error'
 };
 
 export function filterTasks(tasks, filter) {
@@ -104,13 +104,13 @@ function Avatar({ name, color }) {
 
 function StatCard({ label, value, sub, icon: Icon, accent }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4">
+    <div className="bg-card border border-subtle rounded-xl p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</span>
+        <span className="text-xs font-normal text-sn-secondary uppercase tracking-wide">{label}</span>
         <Icon size={15} className={accent} />
       </div>
-      <p className="text-2xl font-semibold text-gray-900">{value}</p>
-      {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
+      <p className="text-2xl font-normal text-sn-primary">{value}</p>
+      {sub && <p className="text-xs text-sn-tertiary mt-1">{sub}</p>}
     </div>
   );
 }
@@ -124,20 +124,20 @@ function Sidebar({ active, onNavigate }) {
   ];
 
   return (
-    <aside className="w-56 border-r border-gray-200 bg-gray-50 flex flex-col">
-      <div className="px-5 py-5 border-b border-gray-200">
-        <h1 className="text-sm font-bold text-gray-900 tracking-tight">Sprint Board</h1>
-        <p className="text-[11px] text-gray-400 mt-0.5">v1.2.0 — Q2 Sprint</p>
+    <aside className="w-56 border-r border-subtle bg-page flex flex-col">
+      <div className="px-5 py-5 border-b border-subtle">
+        <h1 className="text-sm font-normal text-sn-primary tracking-tight">Sprint Board</h1>
+        <p className="text-[11px] text-sn-tertiary mt-0.5">v1.2.0 — Q2 Sprint</p>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">
         {NAV.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
             onClick={() => onNavigate(key)}
-            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-[8px] text-sm transition-colors ${
               active === key
-                ? 'bg-gray-900 text-white'
-                : 'text-gray-600 hover:bg-gray-200'
+                ? 'bg-neutral-800 text-white'
+                : 'text-sn-secondary hover:bg-tertiary'
             }`}
           >
             <Icon size={16} />
@@ -145,12 +145,12 @@ function Sidebar({ active, onNavigate }) {
           </button>
         ))}
       </nav>
-      <div className="px-5 py-4 border-t border-gray-200">
+      <div className="px-5 py-4 border-t border-subtle">
         <div className="flex items-center gap-2">
-          <Avatar name="Divy C" color="bg-gray-800" />
+          <Avatar name="Divy C" color="bg-primary" />
           <div>
-            <p className="text-xs font-medium text-gray-800">Divy C</p>
-            <p className="text-[10px] text-gray-400">Project Lead</p>
+            <p className="text-xs font-normal text-sn-primary">Divy C</p>
+            <p className="text-[10px] text-sn-tertiary">Project Lead</p>
           </div>
         </div>
       </div>
@@ -184,22 +184,22 @@ export default function App() {
   const progressPct = Math.round((doneCount / tasks.length) * 100);
 
   return (
-    <div className="flex h-screen bg-white">
+    <div className="flex h-screen bg-page">
       <Sidebar active={page} onNavigate={setPage} />
 
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top bar */}
-        <header className="flex items-center justify-between px-6 py-3 border-b border-gray-200 bg-white">
+        <header className="flex items-center justify-between px-6 py-3 border-b border-subtle bg-page">
           <div>
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="text-base font-normal text-sn-primary">
               {page === 'board' ? 'Board Overview' : page === 'tasks' ? 'All Tasks' : page === 'team' ? 'Team' : 'Settings'}
             </h2>
-            <p className="text-xs text-gray-400">June 2025 Sprint</p>
+            <p className="text-xs text-sn-tertiary">June 2025 Sprint</p>
           </div>
           <div className="flex items-center gap-3">
-            <button className="relative p-2 text-gray-400 hover:text-gray-600 transition-colors">
+            <button className="relative p-2 text-sn-tertiary hover:text-sn-primary transition-colors">
               <Bell size={18} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-accent rounded-full"></span>
             </button>
             <div className="flex -space-x-2">
               {MEMBERS.map(m => <Avatar key={m.name} name={m.name} color={m.color} />)}
@@ -207,13 +207,13 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-6 py-6 bg-gray-50/50">
+        <main className="flex-1 overflow-y-auto px-6 py-6 bg-page">
           {/* Stats row */}
           <div className="grid grid-cols-4 gap-4 mb-6">
-            <StatCard label="Total Tasks" value={tasks.length} sub={`${doneCount} completed`} icon={ListTodo} accent="text-gray-400" />
-            <StatCard label="In Progress" value={countTasks(tasks, 'in-progress')} sub="active now" icon={Clock} accent="text-blue-500" />
-            <StatCard label="Completion" value={`${progressPct}%`} sub={`${doneCount}/${tasks.length} done`} icon={CheckCircle2} accent="text-green-500" />
-            <StatCard label="Blocked" value={0} sub="no blockers" icon={AlertCircle} accent="text-amber-500" />
+            <StatCard label="Total Tasks" value={tasks.length} sub={`${doneCount} completed`} icon={ListTodo} accent="text-sn-tertiary" />
+            <StatCard label="In Progress" value={countTasks(tasks, 'in-progress')} sub="active now" icon={Clock} accent="text-info" />
+            <StatCard label="Completion" value={`${progressPct}%`} sub={`${doneCount}/${tasks.length} done`} icon={CheckCircle2} accent="text-success" />
+            <StatCard label="Blocked" value={0} sub="no blockers" icon={AlertCircle} accent="text-warning" />
           </div>
 
           {/* Filters */}
@@ -227,14 +227,14 @@ export default function App() {
                     type="button"
                     onClick={() => setFilter(key)}
                     aria-pressed={isActive}
-                    className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
+                    className={`text-sm px-3 py-1.5 rounded-field border transition-colors ${
                       isActive
-                        ? 'bg-gray-900 text-white border-gray-900'
-                        : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100'
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-card text-sn-secondary border-subtle hover:bg-tertiary'
                     }`}
                   >
                     {label}
-                    <span className={`ml-1.5 text-xs ${isActive ? 'text-gray-400' : 'text-gray-400'}`}>
+                    <span className={`ml-1.5 text-xs ${isActive ? 'text-primary-300' : 'text-sn-tertiary'}`}>
                       {countTasks(tasks, key)}
                     </span>
                   </button>
@@ -243,25 +243,25 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <div className="relative">
-                <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-sn-tertiary" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by title or assignee"
                   aria-label="Search tasks"
-                  className="w-64 text-sm pl-8 pr-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-300"
+                  className="w-64 text-sm pl-8 pr-3 py-1.5 rounded-field border border-subtle bg-card text-sn-primary placeholder-sn-tertiary focus:outline-none focus:ring-2 focus:ring-primary/10 focus:border-primary-400"
                 />
               </div>
-              <span className="text-xs text-gray-400">{visibleTasks.length} tasks</span>
+              <span className="text-xs text-sn-tertiary">{visibleTasks.length} tasks</span>
             </div>
           </div>
 
           {/* Task table */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div className="bg-card border border-subtle rounded-xl overflow-hidden">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50/80">
+                <tr className="border-b border-subtle bg-page">
                   {SORTABLE_COLUMNS.map(({ key, label, sortable }) => {
                     const isSortable = sortable !== false;
                     const isActive = isSortable && sortKey === key;
@@ -270,13 +270,13 @@ export default function App() {
                         key={key}
                         scope="col"
                         aria-sort={isActive ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                        className="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wide"
+                        className="px-4 py-3 font-normal text-sn-secondary text-xs uppercase tracking-wide"
                       >
                         {isSortable ? (
                           <button
                             type="button"
                             onClick={() => handleSort(key)}
-                            className="inline-flex items-center gap-1 uppercase tracking-wide hover:text-gray-900 transition-colors"
+                            className="inline-flex items-center gap-1 uppercase tracking-wide hover:text-sn-primary transition-colors"
                           >
                             {label}
                             {isActive && (
@@ -297,19 +297,19 @@ export default function App() {
                 {visibleTasks.map(task => {
                   const statusCfg = STATUS_CONFIG[task.status];
                   const StatusIcon = statusCfg.icon;
-                  const memberColor = MEMBERS.find(m => m.name === task.assignee)?.color || 'bg-gray-400';
+                  const memberColor = MEMBERS.find(m => m.name === task.assignee)?.color || 'bg-neutral-400';
                   return (
-                    <tr key={task.id} className="border-b border-gray-50 hover:bg-gray-50/80 transition-colors">
+                    <tr key={task.id} className="border-b border-subtle/50 hover:bg-page transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <StatusIcon size={14} className={statusCfg.color} />
-                          <span className="text-gray-900 font-medium">{task.title}</span>
+                          <span className="text-sn-primary font-normal">{task.title}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <Avatar name={task.assignee} color={memberColor} />
-                          <span className="text-gray-600">{task.assignee}</span>
+                          <span className="text-sn-secondary">{task.assignee}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -325,13 +325,13 @@ export default function App() {
                       <td className="px-4 py-3">
                         <div className="flex gap-1 flex-wrap">
                           {task.labels.map(label => (
-                            <span key={label} className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${LABEL_COLORS[label] || 'bg-gray-100 text-gray-500'}`}>
+                            <span key={label} className={`text-[10px] px-1.5 py-0.5 rounded font-normal ${LABEL_COLORS[label] || 'bg-neutral-100 text-neutral-500'}`}>
                               {label}
                             </span>
                           ))}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-400 text-xs">
+                      <td className="px-4 py-3 text-sn-tertiary text-xs">
                         <div className="flex items-center gap-1">
                           <CalendarDays size={12} />
                           {task.date}
@@ -345,14 +345,14 @@ export default function App() {
           </div>
 
           {/* Progress bar */}
-          <div className="mt-6 bg-white border border-gray-200 rounded-xl p-4">
+          <div className="mt-6 bg-card border border-subtle rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-gray-600">Sprint Progress</span>
-              <span className="text-xs text-gray-400">{progressPct}%</span>
+              <span className="text-xs font-normal text-sn-secondary">Sprint Progress</span>
+              <span className="text-xs text-sn-tertiary">{progressPct}%</span>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-2">
+            <div className="w-full bg-secondary rounded-full h-2">
               <div
-                className="bg-gray-900 h-2 rounded-full transition-all duration-500"
+                className="bg-primary h-2 rounded-full transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
