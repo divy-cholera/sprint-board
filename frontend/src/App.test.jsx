@@ -206,3 +206,30 @@ describe('App sortable headers', () => {
     expect(screen.getByRole('columnheader', { name: /Task/ })).toHaveAttribute('aria-sort', 'none');
   });
 });
+
+describe('ServiceNow theme compliance', () => {
+  it('should not contain any indigo or default gray Tailwind classes in the rendered DOM', () => {
+    const { container } = render(<App />);
+    const html = container.innerHTML;
+    expect(html).not.toMatch(/\bbg-indigo/);
+    expect(html).not.toMatch(/\btext-indigo/);
+    expect(html).not.toMatch(/\bbg-gray-(?!400)/);
+    expect(html).not.toMatch(/\btext-gray/);
+    expect(html).not.toMatch(/\bborder-gray/);
+  });
+
+  it('should use ServiceNow primary color token in active filter buttons', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    const allButton = screen.getByRole('button', { name: /All 10/ });
+    expect(allButton.className).toContain('bg-primary');
+    expect(allButton.className).toContain('border-primary');
+  });
+
+  it('should use ServiceNow neutral-800 for active sidebar nav', () => {
+    const { container } = render(<App />);
+    const sidebar = container.querySelector('aside');
+    const activeNav = sidebar.querySelector('button');
+    expect(activeNav.className).toContain('bg-neutral-800');
+  });
+});
